@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Веб-часы</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        url("background.png") center / cover no-repeat,
+        #c92708;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #fff;
+    }
+
+    .clock {
+      padding: 28px 44px;
+      text-align: center;
+      background: rgba(115, 20, 5, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(80, 15, 0, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .time {
+      font-size: clamp(56px, 12vw, 112px);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(70, 10, 0, 0.3);
+    }
+
+    .date {
+      margin-top: 14px;
+      font-size: clamp(16px, 3vw, 22px);
+      opacity: 0.9;
+      text-transform: capitalize;
+    }
+
+    @media (max-width: 480px) {
+      .clock {
+        padding: 24px 22px;
+        width: calc(100% - 32px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="clock" aria-label="Текущие дата и время">
+    <div class="time" id="time">00:00:00</div>
+    <div class="date" id="date"></div>
+  </main>
+
+  <script>
+    const timeElement = document.getElementById("time");
+    const dateElement = document.getElementById("date");
+
+    function updateClock() {
+      const now = new Date();
+
+      timeElement.textContent = new Intl.DateTimeFormat("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).format(now);
+
+      dateElement.textContent = new Intl.DateTimeFormat("ru-RU", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
